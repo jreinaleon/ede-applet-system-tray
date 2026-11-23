@@ -3,18 +3,20 @@
 
 #include <FL/Fl_Group.H>
 #include <FL/x.H>
-#include <edelib/List.h>
+#include <edelib/edelib-global.h>
+#include <edelib/Debug.h>
+#include <list>
 #include "Applet.h"
 
-EDELIB_NS_USING(list)
+using std::list;
 
 struct WinInfo {
 	Window    id;
 	Fl_Window *win;
 };
 
-typedef list<WinInfo> WinList;
-typedef list<WinInfo>::iterator WinListIt;
+typedef std::list<WinInfo> WinList;
+typedef std::list<WinInfo>::iterator WinListIt;
 
 class Tray : public Fl_Group {
 private:
