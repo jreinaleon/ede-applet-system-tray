@@ -73,6 +73,8 @@ Tray::Tray() : Fl_Group(0, 0, 1, 25), opcode(0) {
 }
 
 Tray::~Tray() {
+	if(!fl_display) return;
+
 	Atom sel;
 	char sel_name[20];
 
@@ -94,6 +96,8 @@ void Tray::distribute_children(void) {
 }
 
 void Tray::register_notification_area(void) {
+	if(!fl_display) return;
+
 	Atom sel;
 	char sel_name[20];
 
