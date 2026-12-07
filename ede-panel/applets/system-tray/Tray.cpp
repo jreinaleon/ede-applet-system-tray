@@ -6,6 +6,7 @@
 
 #include "Panel.h"
 #include "Tray.h"
+#include "StatusNotifier.h"
 
 #define SYSTEM_TRAY_REQUEST_DOCK   0
 #define SYSTEM_TRAY_BEGIN_MESSAGE  1
@@ -70,9 +71,14 @@ static int validate_drawable(Display *d, Window xid) {
 Tray::Tray() : Fl_Group(0, 0, 1, 25), opcode(0) {
 	box(FL_FLAT_BOX);
 	register_notification_area();
+
+	/* icons of applications that use the D-Bus StatusNotifierItem protocol instead of XEmbed */
+	status_notifier_start(this);
 }
 
 Tray::~Tray() {
+	status_notifier_stop();
+
 	if(!fl_display) return;
 
 	Atom sel;
@@ -209,8 +215,9 @@ void Tray::add_to_tray(Fl_Widget *win) {
 	
 	distribute_children();
 
-	//redraw();
+	/* XEmbed icons are X windows that draw themselves, StatusNotifier icons are FLTK widgets */
 	EDE_PANEL_GET_PANEL_OBJECT(this)->relayout();
+	EDE_PANEL_GET_PANEL_OBJECT(this)->redraw();
 }
 
 void Tray::remove_from_tray(Fl_Widget *win) {
