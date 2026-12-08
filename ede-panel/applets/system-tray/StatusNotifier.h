@@ -21,7 +21,7 @@ class Tray;
 /*
  * Start StatusNotifierItem support for the given tray: acts as org.kde.StatusNotifierWatcher
  * (or uses an existing one) and as the host that shows every registered item as an icon.
- * Returns false when D-Bus is not available; the XEmbed tray keeps working either way.
+ * Returns false when D-Bus is not available; the tray then stays empty.
  */
 bool status_notifier_start(Tray *tray);
 
