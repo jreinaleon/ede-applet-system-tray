@@ -1,7 +1,6 @@
 #include <FL/Fl.H>
 #include <edelib/Debug.h>
 
-#include "Panel.h"
 #include "Tray.h"
 #include "StatusNotifier.h"
 
@@ -35,8 +34,7 @@ void Tray::add_to_tray(Fl_Widget *win) {
 
 	distribute_children();
 
-	EDE_PANEL_GET_PANEL_OBJECT(this)->relayout();
-	EDE_PANEL_GET_PANEL_OBJECT(this)->redraw();
+	EDE_PANEL_APPLET_RELAYOUT(this);
 }
 
 void Tray::remove_from_tray(Fl_Widget *win) {
@@ -48,8 +46,7 @@ void Tray::remove_from_tray(Fl_Widget *win) {
 
 	distribute_children();
 
-	EDE_PANEL_GET_PANEL_OBJECT(this)->relayout();
-	EDE_PANEL_GET_PANEL_OBJECT(this)->redraw();
+	EDE_PANEL_APPLET_RELAYOUT(this);
 }
 
 EDE_PANEL_APPLET_EXPORT (
